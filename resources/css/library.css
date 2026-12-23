@@ -1,0 +1,47 @@
+@import "tailwindcss/theme.css" layer(theme) prefix(lib);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(lib) source(none);
+@source "../views/library";
+@custom-variant dark (&:where(.dark, .dark *));
+
+.fi-simple-layout:has(.library-login),
+.fi-main-ctn {
+    background: linear-gradient(90deg, #27103f, #381533 52%, #501323);
+}
+.fi-main-ctn .fi-header :is(.fi-header-heading, .fi-header-subheading, .fi-breadcrumbs-item-label, .fi-breadcrumbs-item-separator) {
+    color: #fff1f5;
+}
+.library-banner {
+    background: linear-gradient(90deg, #461d69, #59204b 52%, #741f35);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+.fi-simple-main:has(.library-login) {
+    max-width: 30rem;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.library-login .fi-btn[type="submit"] {
+    min-height: 2.85rem;
+}
+.library-login .fi-btn[type="submit"]:focus-visible {
+    outline: 2px solid #E75480;
+    outline-offset: 3px;
+}
+.library-login .fi-input {
+    padding-block: .75rem;
+}
+@media (max-width: 48rem) { .fi-simple-main:has(.library-login) { width: calc(100% - 2rem); } }
+.library-login .fi-btn[type="submit"],
+.fi-main-ctn :is(.fi-header, .library-banner) a[href$="/create"] {
+    background-color: #E75480;
+    color: #210b1b;
+    font-weight: 600;
+}
+.library-login .fi-btn[type="submit"]:hover,
+.fi-main-ctn :is(.fi-header, .library-banner) a[href$="/create"]:hover {
+    background-color: #f47198;
+}
+.fi-main-ctn :is(.fi-header, .library-banner) a[href$="/create"]:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
